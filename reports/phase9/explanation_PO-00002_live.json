@@ -1,0 +1,39 @@
+{
+  "PO_ID": "PO-00002",
+  "mode": "live",
+  "model_used": "qwen/qwen3.8-27b",
+  "hosted_provider": "GroqCloud",
+  "created_utc": "2026-11-14T15:39:22.480943+00:00",
+  "model_flags": {
+    "Autoencoder": 0,
+    "IsolationForest": 0
+  },
+  "prompt_facts_sent_to_provider": {
+    "Item_Category": "Office Supplies",
+    "Order_Status": "Delivered",
+    "Quantity": "1509",
+    "Unit_Price": 39.32,
+    "Negotiated_Price": 37.34,
+    "Total_Amount": 56346.06,
+    "Discount_Percentage": 5.04,
+    "Delivery_Days": 10,
+    "Defective_Units": 235,
+    "Defect_Rate": 15.57,
+    "Compliance": "Yes",
+    "Needs_Data_Review": "0",
+    "Autoencoder_Reconstruction_MSE": 0.06839,
+    "Autoencoder_Threshold": 0.20049,
+    "Autoencoder_Flagged": false,
+    "IsolationForest_Anomaly_Score": 0.483,
+    "IsolationForest_Threshold": 0.58946,
+    "IsolationForest_Flagged": false,
+    "Important_Notes": [
+      "The dataset has no independently verified fraud or corruption labels.",
+      "Amounts represent order value, not confirmed payments; currency unspecified.",
+      "Delivery_Days is elapsed recorded time, not delay versus promised delivery.",
+      "Order status may make a recorded delivery date planned rather than actual.",
+      "Blank Defective_Units or Delivery_Days means unavailable, not zero."
+    ]
+  },
+  "warning": "Draft narrative, not evidence or a finding of corruption."
+}

@@ -1,0 +1,149 @@
+
+=================================================================
+1. DATASET OVERVIEW
+=================================================================
+File: Procurement KPI Analysis Dataset.csv
+Rows: 777
+Columns: 11
+Column names: ['PO_ID', 'Supplier', 'Order_Date', 'Delivery_Date', 'Item_Category', 'Order_Status', 'Quantity', 'Unit_Price', 'Negotiated_Price', 'Defective_Units', 'Compliance']
+
+First five records:
+    PO_ID        Supplier Order_Date Delivery_Date   Item_Category Order_Status  Quantity  Unit_Price  Negotiated_Price  Defective_Units Compliance
+PO-00001       Alpha_Inc 2023-10-17    2023-10-25 Office Supplies    Cancelled      1176       20.13             17.81              NaN        Yes
+PO-00002 Delta_Logistics 2022-04-25    2022-05-05 Office Supplies    Delivered      1509       39.32             37.34            235.0        Yes
+PO-00003        Gamma_Co 2022-01-26    2022-02-15             MRO    Delivered       910       95.51             92.26             41.0        Yes
+PO-00004   Beta_Supplies 2022-10-09    2022-10-28       Packaging    Delivered      1344       99.85             95.52            112.0        Yes
+PO-00005 Delta_Logistics 2022-09-08    2022-09-20   Raw Materials    Delivered      1180       64.07             60.53            171.0         No
+
+=================================================================
+2. COLUMN TYPES
+=================================================================
+PO_ID                object
+Supplier             object
+Order_Date           object
+Delivery_Date        object
+Item_Category        object
+Order_Status         object
+Quantity              int64
+Unit_Price          float64
+Negotiated_Price    float64
+Defective_Units     float64
+Compliance           object
+
+Required columns missing: []
+Additional columns: []
+
+=================================================================
+3. MISSING VALUES
+=================================================================
+                  Missing_Count  Missing_Percent
+PO_ID                         0              0.0
+Supplier                      0              0.0
+Order_Date                    0              0.0
+Delivery_Date                87             11.2
+Item_Category                 0              0.0
+Order_Status                  0              0.0
+Quantity                      0              0.0
+Unit_Price                    0              0.0
+Negotiated_Price              0              0.0
+Defective_Units             136             17.5
+Compliance                    0              0.0
+Rows with at least one missing field: 208
+IMPORTANT: A missing defect count or delivery date is NOT zero.
+
+=================================================================
+4. DUPLICATE RECORDS
+=================================================================
+Fully duplicated rows: 0
+Repeated PO_ID values: 0
+
+=================================================================
+5. SUPPLIERS, ORDER STATUSES, AND CATEGORIES
+=================================================================
+
+Supplier - 5 unique values
+Supplier
+Delta_Logistics    171
+Epsilon_Group      166
+Beta_Supplies      156
+Gamma_Co           143
+Alpha_Inc          141
+
+Order_Status - 4 unique values
+Order_Status
+Delivered              560
+Pending                 81
+Partially Delivered     73
+Cancelled               63
+
+Item_Category - 5 unique values
+Item_Category
+Office Supplies    174
+MRO                164
+Electronics        152
+Packaging          148
+Raw Materials      139
+
+Compliance - 2 unique values
+Compliance
+Yes    640
+No     137
+
+=================================================================
+6. NUMERICAL DISTRIBUTIONS
+=================================================================
+       Quantity  Unit_Price  Negotiated_Price  Defective_Units
+count    777.00      777.00            777.00           641.00
+mean    1094.66       58.28             53.66            74.80
+std      647.84       28.10             26.09            69.19
+min       51.00       10.84              9.27             0.00
+25%      615.00       33.29             30.46            26.00
+50%     1075.00       58.95             53.80            49.00
+75%     1548.00       83.13             76.55           100.00
+max     5000.00      109.17            107.39           321.00
+
+=================================================================
+7. DATE RANGE AND DATE CONSISTENCY
+=================================================================
+Earliest order: 2022-01-01 00:00:00
+Latest order: 2024-01-01 00:00:00
+Earliest delivery date: 2022-01-06 00:00:00
+Latest delivery date: 2024-01-12 00:00:00
+Invalid nonempty order dates: 0
+Invalid nonempty delivery dates: 0
+Delivery dates before order dates: 1
+   PO_ID Order_Date Delivery_Date
+PO-00101 2022-02-27    2022-02-22
+
+=================================================================
+8. BUSINESS-RULE QUALITY CHECKS
+=================================================================
+Quantity <= 0: 0
+Unit_Price <= 0: 0
+Negotiated_Price <= 0: 0
+Negotiated_Price > Unit_Price: 0
+Defective_Units < 0: 0
+Defective_Units > Quantity: 0
+Delivered orders without delivery date: 68
+Cancelled orders with recorded delivery date: 55
+Pending orders with recorded delivery date: 75
+
+NOTE: Status/date combinations require business interpretation;
+a recorded delivery date may be planned rather than actual.
+
+=================================================================
+9. MISSING VALUES BY ORDER STATUS
+=================================================================
+                     Delivery_Date  Defective_Units
+Order_Status                                       
+Cancelled                        8                9
+Delivered                       68              102
+Partially Delivered              5               13
+Pending                          6               12
+
+=================================================================
+10. PHASE 1 CONCLUSION
+=================================================================
+Dataset inspection complete; original CSV has not been changed.
+Ready to PLAN Phase 2 cleaning after reviewing these findings.
+No model training or anomaly classification has been performed.

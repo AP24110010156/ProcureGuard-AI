@@ -1,0 +1,24 @@
+PROCUREGUARD AI - PHASE 5 PREPROCESSING REPORT
+====================================================
+Data source: csv
+Original rows: 777
+Original columns: 23
+Train rows: 543
+Validation rows: 117
+Test rows: 117
+Candidate reference rows (train only): 280
+Model input fields: 13
+Encoded feature columns: 25
+X_train shape: (543, 25)
+X_validation shape: (117, 25)
+X_test shape: (117, 25)
+X_reference_train shape: (280, 25)
+Train dates: 2022-01-01 to 2023-05-22
+Validation dates: 2023-05-27 to 2023-09-13
+Test dates: 2023-09-14 to 2024-01-01
+Missing numerical values: training medians in model matrix only
+Categories: one-hot encoded from training rows only
+Scaling: RobustScaler fitted on training rows only
+Raw files and MySQL table: not modified
+Reference candidates: heuristic, not ground-truth normal labels
+Model training: NOT performed

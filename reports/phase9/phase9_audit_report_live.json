@@ -1,0 +1,19 @@
+{
+  "generated_utc": "2026-11-14T15:42:11.360020+00:00",
+  "mode": "live",
+  "hosted_provider": "GroqCloud",
+  "source_rows": 777,
+  "flag_counts": {
+    "both": 13,
+    "autoencoder_only": 215,
+    "isolation_forest_only": 8,
+    "neither": 541
+  },
+  "selected_po_ids": [
+    "PO-00015"
+  ],
+  "model_identifiers": [
+    "qwen/qwen3.8-27b"
+  ],
+  "warning": "Draft audit guidance. No corruption conclusion. No database writes."
+}

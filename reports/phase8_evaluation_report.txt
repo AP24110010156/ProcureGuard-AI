@@ -1,0 +1,39 @@
+PROCUREGUARD AI - PHASE 8: CONTROLLED INJECTION BENCHMARK
+================================================================
+Models: saved Phase 6 Autoencoder and Phase 7 Isolation Forest
+Models retrained: NO | Thresholds changed: NO | MySQL modified: NO
+Test-set transaction count: 117 (chronologically held out)
+Eligible matched controls per scenario: 67
+Controlled injections per scenario: 67
+Total injected variants (4 scenarios): 268
+Autoencoder fixed threshold: 0.20048559
+Isolation Forest fixed threshold: 0.58946012
+Original test AE flagged: 37/117
+Original test IF flagged: 1/117
+Test agreement: {'Both': 0, 'Autoencoder only': 37, 'Isolation Forest only': 1, 'Neither': 79}
+
+CONTROLLED BENCHMARK METRICS (NOT REAL-WORLD FRAUD METRICS)
+Autoencoder       High_Quantity           Precision=0.918 Recall=1.000 F1=0.957 ROC-AUC=1.000 ControlAlarmRate=0.090 TN/FP/FN/TP=61/6/0/67
+Isolation Forest  High_Quantity           Precision=0.968 Recall=0.448 F1=0.612 ROC-AUC=0.950 ControlAlarmRate=0.015 TN/FP/FN/TP=66/1/37/30
+Autoencoder       High_Negotiated_Price   Precision=0.918 Recall=1.000 F1=0.957 ROC-AUC=1.000 ControlAlarmRate=0.090 TN/FP/FN/TP=61/6/0/67
+Isolation Forest  High_Negotiated_Price   Precision=0.857 Recall=0.090 F1=0.162 ROC-AUC=0.792 ControlAlarmRate=0.015 TN/FP/FN/TP=66/1/61/6
+Autoencoder       Long_Delivery           Precision=0.918 Recall=1.000 F1=0.957 ROC-AUC=1.000 ControlAlarmRate=0.090 TN/FP/FN/TP=61/6/0/67
+Isolation Forest  Long_Delivery           Precision=0.750 Recall=0.045 F1=0.085 ROC-AUC=0.595 ControlAlarmRate=0.015 TN/FP/FN/TP=66/1/64/3
+Autoencoder       High_Defect_Rate        Precision=0.918 Recall=1.000 F1=0.957 ROC-AUC=1.000 ControlAlarmRate=0.090 TN/FP/FN/TP=61/6/0/67
+Isolation Forest  High_Defect_Rate        Precision=0.875 Recall=0.104 F1=0.187 ROC-AUC=0.746 ControlAlarmRate=0.015 TN/FP/FN/TP=66/1/60/7
+
+INTERPRETATION AND LIMITATIONS
+- Control labels (0) mean UNMODIFIED original test orders, not verified normal.
+- Positive labels (1) mean DELIBERATELY CHANGED orders, not confirmed corruption.
+- Therefore precision/F1/AUC/confusion/FPR are BENCHMARK/PROXY metrics only.
+- The 'Control_Alarm_Rate' must NOT be called a verified real-world FPR.
+- Per-scenario benchmarks use one unchanged control per injected transaction.
+- The same controls recur across scenarios; scenarios are not independent samples.
+- The cohort excludes orders with missing defects/dates or incomplete status.
+- Artificially large changes make detection easier than real-world anomalies.
+- Training reference used heuristics, not independently verified normal labels.
+- The test split is held out from model training and threshold calibration.
+- Threshold sensitivity is diagnostic; retain the original 95th percentile thresholds.
+- Source audit flags, is_anomaly and PO_ID are NOT model features.
+- An independent, evidence-backed audit review is needed before real accuracy claims.
+- Do not select a final deployment model using this benchmark alone.

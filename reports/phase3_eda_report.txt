@@ -1,0 +1,32 @@
+PROCUREGUARD AI - PHASE 3 EDA AND FEATURE ENGINEERING
+==========================================================
+Transactions: 777
+Columns in feature file: 23
+Unique suppliers: 5
+Item categories: 5
+Missing Delivery_Date: 87
+Missing Defective_Units: 136
+Missing Delivery_Days (includes invalid negative dates): 88
+Missing Defect_Rate: 136
+Nonnegative delivery durations for completed orders: 559
+Recorded defect rates for completed orders: 518
+Total ordered value (ALL order statuses): 45,373,696.39
+Median order quantity: 1,075
+Median negotiated unit price: 53.80
+Median discount percentage: 7.90%
+Negative raw delivery durations flagged in Phase 2: 1
+
+FEATURE DEFINITIONS
+Total_Amount = Quantity * Negotiated_Price
+Delivery_Days = Delivery_Date - Order_Date (negative differences set missing)
+Discount = Unit_Price - Negotiated_Price
+Discount_Percentage = 100 * Discount / Unit_Price
+Defect_Rate = 100 * Defective_Units / Quantity
+
+INTERPRETATION NOTES
+- Total_Amount is ORDERED value, not actual money paid; cancelled orders are included.
+- Delivery_Days measures recorded elapsed days, not lateness versus a deadline.
+- Some pending/cancelled order dates might be planned, not actual delivery dates.
+- Missing defects and delivery dates remain missing; neither is filled with zero.
+- Item categories contain different products; price differences are not proof of overpricing.
+- No machine learning, anomaly labels, or corruption conclusions in Phase 3.

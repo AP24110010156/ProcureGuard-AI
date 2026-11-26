@@ -1,0 +1,21 @@
+PROCUREGUARD AI - PHASE 6 AUTOENCODER TRAINING REPORT
+==========================================================
+TensorFlow version: 2.21.0
+Training reference rows: 280
+Rows fitted: 224
+Rows used for internal early stopping: 56
+Validation reference rows for threshold: 53
+Number of model input features: 25
+Epochs completed: 150
+Lowest internal validation loss: 0.094822
+Selected threshold: 0.20048559
+Calibration rule: 95th percentile of validation reference MSE
+Training orders flagged: 152 / 543
+Validation orders flagged: 39 / 117
+Test orders flagged: 37 / 117
+Saved score rows: 777
+No test data used in training, early stopping or threshold calibration.
+Threshold selected before examining test scores.
+Candidate-normal screening is heuristic; it is NOT ground-truth normality.
+Flags are review indicators, not verified corruption or measured false positives.
+No Isolation Forest or LLM trained in Phase 6.

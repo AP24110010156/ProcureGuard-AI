@@ -1,0 +1,28 @@
+PROCUREGUARD AI - PHASE 7 ISOLATION FOREST REPORT
+============================================================
+Scikit-learn version: 1.9.0
+Reference train rows: 280
+Screened validation reference rows: 53
+Feature count: 25
+Number of trees: 300
+Selected score threshold: 0.58946012
+Calibration: 95th percentile of screened validation reference scores
+Train: Isolation Forest 16 / 543 flagged; Autoencoder 152 / 543; Both 11
+Validation: Isolation Forest 4 / 117 flagged; Autoencoder 39 / 117; Both 2
+Test: Isolation Forest 1 / 117 flagged; Autoencoder 37 / 117; Both 0
+All transactions scored: 777
+Flagged by both models: 13
+Autoencoder only: 215
+Isolation Forest only: 8
+Flagged by neither: 541
+
+METHOD NOTES:
+- Isolation Forest fits on the same 280 candidate-normal TRAIN rows as the Autoencoder.
+- Threshold uses screened validation records; test scores do not influence it.
+- Scikit-learn score_samples is NEGATED so larger scores indicate more unusual orders.
+- Native IsolationForest.predict() is not used; it has a DIFFERENT threshold.
+- Counts and agreement are descriptive, NOT precision, recall or fraud prevalence.
+- Candidate-normal screening uses heuristics, not independently verified labels.
+- Models may disproportionately flag orders excluded by that screening policy.
+- Raw CSV, saved Phase 5 matrices, Phase 6 files and MySQL remain unchanged.
+- Formal evaluation and model choice are reserved for Phase 8.
